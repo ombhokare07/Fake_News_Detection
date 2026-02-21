@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake News Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">📰 TruthGuard AI</div>
+        <div class="tagline">AI-Powered Fake News Detection Platform</div>
+    </header>
+
+    <section class="about">
+        <h2>Why Fake News Detection Matters</h2>
+        <p>
+            Misinformation spreads faster than facts in the digital era.
+            Our AI model analyzes news content using Natural Language Processing
+            to determine whether the article is Real or Fake.
+        </p>
+    </section>
+
+    <section class="detector-box">
+        <h2>Analyze News Article</h2>
+
+        <form method="POST">
+            <textarea name="news" placeholder="Paste the news article here..." required></textarea>
+            <button type="submit">Analyze Now</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result {{ prediction }}">
+            <h3>Prediction Result:</h3>
+            <p>{{ prediction }}</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <footer>
+        <p>© 2026 TruthGuard AI | Machine Learning Based Fake News Detection</p>
+    </footer>
+
+</body>
+</html>
